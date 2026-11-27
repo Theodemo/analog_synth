@@ -1,5 +1,6 @@
-
 # 🎹 Analog Synthesizer Project – 2020/2021
+
+*[Version française](README.fr.md)*
 
 ## 🚀 Overview
 
@@ -109,8 +110,37 @@ This electronics project aims to design and build an **analog synthesizer** in t
 
 ---
 
+## 📊 Results
+
+**ADSR control logic**: two control signals (Va, Vb), derived from the GATE signal, drive a 74HCT138 decoder. Through 74HCT04 inverters, the decoder closes one of the four HEF4066 analog switches (Ctrl0 to Ctrl3), which selects how the output capacitor charges or discharges during each phase of the envelope.
+
+![ADSR logic wiring](assets/img/main.png)
+
+**LTspice simulations** of the envelope phases:
+
+| Attack (AT = 100 ms) | Decay to sustain | Release | Envelope reset |
+|---|---|---|---|
+| ![Attack](assets/img/simu_AT.png) | ![Decay](assets/img/simu_sc_st.png) | ![Release](assets/img/simu_RT.png) | ![Reset](assets/img/simu_reset.png) |
+
+---
+
+## 📁 Repository contents
+
+| Path | Content |
+|---|---|
+| `Rapport_VCO.pdf`, `Rapport_ADSR.pdf` | Technical reports for semester 1 (VCO) and semester 2 (ADSR) |
+| `Tableur_VCO.ods`, `Tableur_ADSR.ods` | Spreadsheets that recalculate the component values from the specifications |
+| `dossier_simulation_VCO/`, `dossier_simulation_ADSR/` | LTspice schematics and models |
+| `library/` | LTspice component libraries |
+| `documentations/` | Datasheets and project brief |
+| `assets/img/` | Figures |
+
+---
+
 ## ✍️ Authors
 
-Project carried out as part of the **Electronics – 1st year (2020/2021)** course.
+Team project carried out as part of the **Electronics – 1st year (2020/2021)** course at ENIB.
 
 ## 🌟 License
+
+Educational project.
