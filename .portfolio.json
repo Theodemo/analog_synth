@@ -1,4 +1,5 @@
 {
+  "title": "Analog Synthesizer: VCO, ADSR and VCA",
   "startDate": "2020-09",
-  "endDate": "2021-06"
+  "image": "docs/img/pcb_3d.png"
 }

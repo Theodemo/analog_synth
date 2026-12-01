@@ -15,7 +15,7 @@ WINDOW 0 16 32 Left 0
 WINDOW 3 16 96 Left 0
 SYMATTR Value TL081
 SYMATTR Prefix X
-SYMATTR SpiceModel TL081.sub
+SYMATTR SpiceModel ..\models\TL081.sub
 SYMATTR Value2 TL081
 SYMATTR Description Precision Operational Amplifier
 PIN -32 80 NONE 0

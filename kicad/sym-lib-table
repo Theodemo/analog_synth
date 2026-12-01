@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "analog_synth") (type "KiCad") (uri "${KIPRJMOD}/analog_synth.kicad_sym") (options "") (descr "Symboles du projet"))
+)

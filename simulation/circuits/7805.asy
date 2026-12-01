@@ -7,7 +7,7 @@ WINDOW 3 16 112 Left 0
 SYMATTR Value LM7805
 SYMATTR Prefix X
 SYMATTR Description Voltage regulator 7805 (+5V)
-SYMATTR SpiceModel Vreg.lib
+SYMATTR SpiceModel ..\models\VREG.LIB
 SYMATTR Value2 78L05
 PIN -128 0 LEFT 8
 PINATTR PinName IN

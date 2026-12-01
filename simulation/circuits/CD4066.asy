@@ -5,7 +5,7 @@ WINDOW 0 0 -56 Bottom 2
 WINDOW 3 0 56 Top 2
 SYMATTR Prefix X
 SYMATTR Value CD4066
-SYMATTR ModelFile CD4066.lib
+SYMATTR ModelFile ..\models\CD4066.lib
 PIN -96 -16 LEFT 8
 PINATTR PinName ctrl_A
 PINATTR SpiceOrder 1
