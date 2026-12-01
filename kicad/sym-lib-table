@@ -1,4 +1,4 @@
 (sym_lib_table
 	(version 7)
-	(lib (name "AD633JRZ-R7") (type "KiCad") (uri "C:/Users/theod/Downloads/AD633JRZ-R7/AD633JRZ-R7.kicad_sym") (options "") (descr ""))
+	(lib (name "VCO") (type "KiCad") (uri "${KIPRJMOD}/VCO.kicad_sym") (options "") (descr "Symboles du projet"))
 )
