@@ -1,146 +1,85 @@
-# 🎹 Analog Synthesizer Project – 2020/2021
+# Analog Synthesizer Voice – KiCad Schematic and PCB
 
 *[Version française](README.fr.md)*
 
-## 🚀 Overview
+A complete analog synthesizer voice on one board: a **voltage-controlled oscillator** (triangle wave), an **ADSR envelope generator** and an **AD633 multiplier** used as a VCA, with a 5 V regulator for the logic. This is the KiCad redesign of the analog synthesizer built on breadboards at ENIB in 2020–2021 ([clavier_midi](https://github.com/Theodemo/clavier_midi)): the same circuits, drawn as one schematic and routed on a double-sided board with SMD parts. Started in November 2026; revision B in December 2026.
 
-This electronics project aims to design and build an **analog synthesizer** in two phases:
+![3D view of the board](docs/img/pcb_3d.png)
 
-* **Semester 1 (S1):** Development of a **Voltage-Controlled Oscillator (VCO)** generating a triangular waveform whose frequency corresponds to the MIDI note played.
-* **Semester 2 (S2):** Design and integration of an **ADSR envelope generator** and a **multiplier (AD633)** to shape the amplitude of the signal, making the synthesizer’s output closer to a real musical instrument.
+## Circuit
 
----
+![Schematic](docs/img/schematic.png)
 
-## 🎯 Learning Objectives
+**VCO** (input `J2`, CV). A TL074 stage (U4A) passes the control voltage with a gain of +1 or −1, chosen by a **2N7002** MOSFET. It feeds an integrator (U4B, 15 nF C0G), whose output ramps up or down. An inverting Schmitt trigger (U4C) watches the ramp and switches the MOSFET at each threshold, which reverses the ramp. The output is a triangle whose frequency is proportional to the control voltage: f ≈ Vc / (4 · R14 · C6 · Vth), with Vth = ±Vsat · R16/(R15+R16).
 
-* Apply electronics knowledge acquired during the academic year.
-* Dimension and design a complete system meeting given specifications.
-* Study and characterize subsystems experimentally.
-* Build and test circuits on breadboards.
-* Troubleshoot and validate functional blocks progressively.
-* Learn to use and interpret technical documentation (MIDI, MCV4, op-amps, AD633, logic circuits, etc.).
-* Collaborate in teams using project management tools (Agile/Kanban).
-* Write a **technical report** documenting results and methodology.
+**ADSR** (input `J3`, GATE). The gate goes through an R1/R2 divider (÷3) clamped between 0 and 5 V by a BAT54S. Its rising edge, coupled by C1, triggers a **74HCT123** monostable (t ≈ 0.45 · R4 · C2 ≈ 100 ms, the attack time). A **74HCT238** decoder (A0 = gate, A1 = monostable) turns the current phase into one active line, and four **HEF4066** analog switches connect the matching resistor to the envelope capacitor C3 (470 nF, C0G or film):
 
----
-
-## ⚙️ Specifications
-
-### Semester 1 – VCO
-
-* **Output Signal:**
-
-  * Triangular, symmetric, zero DC average.
-  * **10 V peak-to-peak amplitude.**
-  * Frequency corresponding to the note played (from MCV4 CV output).
-
-* **Constraints:**
-
-  * Capacitor **C = 15 nF**.
-  * Resistor **R3 = 82 kΩ**.
-  * **TL081 op-amps**, ±13 V supply.
-  * Other resistor values to be calculated to meet requirements.
-
----
-
-### Semester 2 – ADSR & Signal Shaping
-
-* **Inputs from MCV4:**
-
-  * **CV1 output:** Voltage proportional to frequency (Hz/V mode).
-  * **GATE output:** Logic signal (0–12 V) indicating key press duration.
-
-* **Functional Blocks:**
-
-  * **Integrated VCO**: Provided module generating triangular waveform at note frequency.
-  * **Envelope Generator (ADSR):**
-
-    * Attack Time (AT): 100 ms (vs = 3 V at AT/2, vs = 4.2 V at AT).
-    * Decay Time (DT): 100 ms (vs decreases to 3 V).
-    * Sustain Level (SL): 2 V.
-    * Release Time (RT): adjustable between 250–400 ms.
-  * **Multiplier (AD633):** Mixes VCO triangular signal with ADSR envelope.
-  * **Output Stage:** Adjustable amplification, headphone/speaker compatible.
-
-* **Constraints:**
-
-  * Power supplies: ±15 V for analog, +5 V regulated for digital logic (HCT family).
-  * Output capacitor Cout = 0.47 µF, non-polarized.
-  * GATE signal levels between 9–12 V.
-  * Envelope reset must be handled.
-  * Monostable circuits must be retriggerable (diode compensation required).
-  * ADSR implemented using switches (HEF4066), decoder (74HCT138), and control voltages.
-
----
-
-## 🧰 Hardware & Resources
-
-* **MIDI Keyboard** (12 V powered).
-* **MCV4 MIDI-to-CV Converter** (12 V powered, Hz/V mode).
-* Breadboard & lab components (resistors, capacitors, switches, regulators).
-* **VCO integrated module** (provided, TL082-based).
-* **AD633 multiplier**.
-* Oscilloscope (Tektronix, acquisition procedure provided).
-* Power supplies: ±15 V and +5 V.
-
----
-
-## 📅 Project Timeline
-
-* **Semester 1 (S1):** VCO design & implementation → frequency generation.
-* **Semester 2 (S2):**
-
-  1. Design ADSR envelope generator (using logic & analog components).
-  2. Integrate ADSR + VCO + AD633 multiplier.
-  3. Test and validate complete synthesizer.
-  4. Document simulation and real measurements (LTSpice + oscilloscope).
-
----
-
-## 📑 Deliverables
-
-* Fully wired synthesizer on lab breadboard.
-* LTSpice simulation files (VCO + ADSR + complete system).
-* Spreadsheet for fast recalculation of component values (based on CDC).
-* Group technical report (≤ 8 pages) including:
-
-  * Context & functional understanding.
-  * Detailed characterization & proof of CDC compliance.
-  * Teamwork methodology and acquired skills.
-
----
-
-## 📊 Results
-
-**ADSR control logic**: two control signals (Va, Vb), derived from the GATE signal, drive a 74HCT138 decoder. Through 74HCT04 inverters, the decoder closes one of the four HEF4066 analog switches (Ctrl0 to Ctrl3), which selects how the output capacitor charges or discharges during each phase of the envelope.
-
-![ADSR logic wiring](assets/img/main.png)
-
-**LTspice simulations** of the envelope phases:
-
-| Attack (AT = 100 ms) | Decay to sustain | Release | Envelope reset |
+| Decoder output | State | Resistor | Phase |
 |---|---|---|---|
-| ![Attack](assets/img/simu_AT.png) | ![Decay](assets/img/simu_sc_st.png) | ![Release](assets/img/simu_RT.png) | ![Reset](assets/img/simu_reset.png) |
+| Y3 | gate + monostable | R10 to VDD | attack |
+| Y1 | gate only | R9 to the sustain level | decay, then sustain |
+| Y2 | monostable only | R6 to GND | fast release (gate shorter than the attack) |
+| Y0 | idle | R5 to GND | release |
 
----
+The sustain level (R7/R8, ≈ 1.9 V) is buffered by U5B. The envelope is buffered by U4D, a JFET input, so the AD633 bias current no longer discharges C3. The divider is sized for gates of 6 V or more (12 V nominal); for 5 V gates, R2 has to be increased.
 
-## 📁 Repository contents
+**VCA.** The **AD633** computes W = X1 · Y1 / 10 V (envelope × triangle, X2, Y2 and Z grounded). U5A buffers the output, which leaves through R17 (1 kΩ) to `J4`.
 
-| Path | Content |
-|---|---|
-| `Rapport_VCO.pdf`, `Rapport_ADSR.pdf` | Technical reports for semester 1 (VCO) and semester 2 (ADSR) |
-| `Tableur_VCO.ods`, `Tableur_ADSR.ods` | Spreadsheets that recalculate the component values from the specifications |
-| `dossier_simulation_VCO/`, `dossier_simulation_ADSR/` | LTspice schematics and models |
-| `library/` | LTspice component libraries |
-| `documentations/` | Datasheets and project brief |
-| `assets/img/` | Figures |
+**Power.** `J1` (keyed JST-XH) brings VCC, GND and VSS (±12 to ±15 V). Each rail goes through an SS14 Schottky diode that blocks a reversed supply, with 10 µF of bulk capacitance. An **L78L05** (SOT-89) makes the 5 V logic supply (VDD). Every supply pin has its own 100 nF capacitor.
 
----
+## PCB
 
-## ✍️ Authors
+90 × 60 mm, two layers, four M3 mounting holes.
+- Inputs on the left edge (CV, GATE), output on the right edge (OUT), power on the top edge.
+- Analog section at the top (VCO, VCA, buffers); logic at the bottom (monostable, decoder).
+- Signals are routed on the top side. The bottom side is a ground plane with only a few short jumpers, and a ground pour on the top side is stitched to it.
+- Power tracks are 0.4 mm (`Power` net class); signal tracks are 0.25 mm.
+- Test points: TRI, ENV, GATE, VCC, VDD, VSS, GND.
 
-Team project carried out as part of the **Electronics – 1st year (2020/2021)** course at ENIB.
+The ERC and DRC are clean (0 errors, 0 warnings), with no difference between schematic and board.
 
-## 🌟 License
+## Revision B
 
-Educational project.
+Revision A, a direct port of the 2021 breadboard circuit, had several errors that would have kept the board from working:
+- AD633 symbol with the wrong pinout, Z floating and X2 grounded through 25.5 MΩ;
+- HEF4066 control (E) and signal (Y) pins swapped;
+- attack resistor going to GND instead of VDD;
+- monostable timing resistor connected to nothing;
+- Schmitt trigger inputs swapped, so the VCO could not oscillate;
+- floating CMOS inputs (including the monostable reset);
+- no output connector, no decoupling;
+- board not fully routed, with two shorting tracks.
+
+Revision B fixes these errors and also brings in:
+- component changes: TL081 ×5 → TL074H + TL072H, 74HCT138 + 74HCT04 → 74HCT238, LM7805 TO-220 → L78L05 SOT-89;
+- E96 resistor values;
+- C0G/film capacitors for the integrator and the envelope;
+- new layout and routing.
+
+## Simulations
+
+`simulation/` holds the LTspice files used to size the circuit:
+- `circuits/ADSR_S2P_2021_Final.asc`: the full ADSR from the 2021 project;
+- `Shéma Test/`: test benches for the gate input adaptation (`Adaptation 1`, `Adaptation 2`), the charge of the envelope capacitor in each phase (`Ctrl0` to `Ctrl3`) and the AD633 multiplier (`multiplieur_02`);
+- `models/`: models of the TL081, TL074, AD633, CD4066, 74HCT logic and voltage regulator.
+
+The KiCad schematic assigns some pins differently from the 2021 simulations (decoder inputs, op-amp units) to shorten the routing; the function is the same.
+
+## Status
+
+Revision B passes ERC and DRC but has not been built or tested yet. Before ordering, it is worth re-simulating the VCO with the TL07xH models. The Schmitt thresholds depend on the op-amp output swing, so the Hz/V scale may move slightly.
+
+## Repository layout
+
+```
+kicad/        KiCad 10 project: VCO.kicad_sch, VCO.kicad_pcb, VCO.kicad_sym (AD633 symbol)
+simulation/   LTspice test benches, the 2021 ADSR and the component models
+docs/img/     3D render of the board and schematic export
+```
+
+To regenerate the images (`pdftoppm` comes with Poppler):
+```bash
+kicad-cli pcb render -o docs/img/pcb_3d.png --side top --quality high kicad/VCO.kicad_pcb
+kicad-cli sch export pdf -o schematic.pdf kicad/VCO.kicad_sch
+pdftoppm -png -r 145 -singlefile schematic.pdf docs/img/schematic
+```
