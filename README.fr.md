@@ -1,12 +1,14 @@
-# Voix de synthétiseur analogique – schéma et PCB KiCad
+# Synthétiseur analogique – VCO, ADSR et VCA
 
 *[English version](README.md)*
 
-Une voix de synthétiseur analogique complète sur une seule carte : un **oscillateur commandé en tension** (signal triangulaire), un **générateur d'enveloppe ADSR** et un **multiplieur AD633** utilisé comme VCA, avec un régulateur 5 V pour la logique. C'est la reprise sous KiCad du synthétiseur analogique monté sur plaques d'essai à l'ENIB en 2020–2021 ([clavier_midi](https://github.com/Theodemo/clavier_midi)) : les mêmes circuits, regroupés dans un seul schéma et routés sur une carte double face avec des composants CMS. Commencé en novembre 2026 ; révision B en décembre 2026.
+Une voix de synthétiseur analogique : un **oscillateur commandé en tension** (signal triangulaire), un **générateur d'enveloppe ADSR** et un **multiplieur AD633** utilisé comme VCA. Le projet s'est fait en deux temps :
+- **2020–2021, ENIB, sur plaques d'essai.** C'était un projet d'équipe d'électronique de 1re année. Le VCO est venu au semestre 1, l'ADSR et le VCA au semestre 2. On jouait la voix avec un clavier MIDI, à travers un convertisseur MIDI-CV MCV4. Les circuits ont été dimensionnés avec des tableurs et LTspice, puis montés et mesurés sur plaques d'essai.
+- **2026, KiCad, sur PCB.** Les mêmes circuits sont regroupés dans un seul schéma et routés sur une carte double face avec des composants CMS. La révision B corrige les erreurs de la première reprise et met la conception aux bonnes pratiques.
 
 ![Vue 3D de la carte](docs/img/pcb_3d.png)
 
-## Circuit
+## Circuit (carte révision B)
 
 ![Schéma](docs/img/schematic.png)
 
@@ -21,7 +23,7 @@ Une voix de synthétiseur analogique complète sur une seule carte : un **oscill
 | Y2 | monostable seul | R6 vers GND | relâchement rapide (gate plus court que l'attaque) |
 | Y0 | repos | R5 vers GND | relâchement |
 
-Le niveau de maintien (R7/R8, ≈ 1,9 V) est tamponné par U5B. L'enveloppe est tamponnée par U4D, à entrée JFET, si bien que le courant de polarisation de l'AD633 ne décharge plus C3. Le pont est dimensionné pour des gates de 6 V ou plus (12 V nominal) ; pour des gates de 5 V, il faut augmenter R2.
+Le niveau de maintien (R7/R8, ≈ 1,9 V) est tamponné par U5B. L'enveloppe est tamponnée par U4D, à entrée JFET, si bien que le courant de polarisation de l'AD633 ne décharge pas C3. Le pont est dimensionné pour des gates de 6 V ou plus (le MCV4 fournit 9 à 12 V) ; pour des gates de 5 V, il faut augmenter R2.
 
 **VCA.** L'**AD633** calcule W = X1 · Y1 / 10 V (enveloppe × triangle ; X2, Y2 et Z à la masse). U5A tamponne la sortie, qui sort par R17 (1 kΩ) vers `J4`.
 
@@ -38,48 +40,70 @@ Le niveau de maintien (R7/R8, ≈ 1,9 V) est tamponné par U5B. L'enveloppe est 
 
 L'ERC et le DRC sont propres (0 erreur, 0 avertissement), sans écart entre le schéma et la carte.
 
-## Révision B
+La révision A, reprise directe du montage sur plaque d'essai, contenait des erreurs qui auraient empêché la carte de fonctionner :
+- symbole AD633 au mauvais brochage ;
+- broches de commande et de signal du HEF4066 inversées ;
+- résistances d'attaque et de temporisation du monostable non reliées à VDD ;
+- entrées du trigger de Schmitt inversées ;
+- entrées CMOS en l'air ;
+- pas de connecteur de sortie, pas de découplage.
 
-La révision A, reprise directe du montage de 2021, contenait plusieurs erreurs qui auraient empêché la carte de fonctionner :
-- symbole AD633 au mauvais brochage, Z en l'air et X2 relié à la masse par 25,5 MΩ ;
-- broches de commande (E) et de signal (Y) du HEF4066 inversées ;
-- résistance d'attaque reliée à GND au lieu de VDD ;
-- résistance de temporisation du monostable reliée à rien ;
-- entrées du trigger de Schmitt inversées, si bien que le VCO ne pouvait pas osciller ;
-- entrées CMOS en l'air (dont la remise à zéro du monostable) ;
-- pas de connecteur de sortie, pas de découplage ;
-- carte incomplètement routée, avec deux pistes en court-circuit.
+La révision B les corrige et passe aussi à des amplis TL074H/TL072H, un décodeur 74HCT238 (à la place du 74HCT138 et du 74HCT04), un régulateur L78L05, des résistances en série E96 et des condensateurs de temporisation C0G ou film.
 
-La révision B corrige ces erreurs et apporte aussi :
-- des changements de composants : TL081 ×5 → TL074H + TL072H, 74HCT138 + 74HCT04 → 74HCT238, LM7805 TO-220 → L78L05 SOT-89 ;
-- des résistances en série E96 ;
-- des condensateurs C0G ou film pour l'intégrateur et l'enveloppe ;
-- un nouveau placement et un nouveau routage.
+## Version 2020–2021 sur plaque d'essai
+
+Points principaux du cahier des charges :
+- **VCO (semestre 1) :** triangle symétrique de valeur moyenne nulle, 10 V crête à crête, à la fréquence de la note jouée (sortie CV du MCV4, mode Hz/V). Composants imposés : C = 15 nF, R = 82 kΩ, AOP TL081 sous ±13 V.
+- **ADSR (semestre 2) :**
+  - attaque de 100 ms, puis déclin de 100 ms jusqu'à un maintien de 2 V ;
+  - relâchement réglable de 250 à 400 ms ;
+  - gate de 9 à 12 V venant du MCV4 ;
+  - ±15 V pour l'analogique, 5 V régulé pour la logique HCT ;
+  - enveloppe réalisée avec un décodeur 74HCT138, des interrupteurs HEF4066 et des tensions de commande.
+
+**Logique de commande de l'ADSR.** Deux signaux de commande, issus du gate, pilotent le décodeur 74HCT138. Via des inverseurs 74HCT04, le décodeur ferme l'un des quatre interrupteurs HEF4066 (Ctrl0 à Ctrl3), ce qui choisit comment le condensateur d'enveloppe se charge ou se décharge pendant chaque phase.
+
+![Câblage de la logique ADSR](docs/img/2021_adsr_logic.png)
+
+**Simulations LTspice** des phases de l'enveloppe :
+
+| Attaque (AT = 100 ms) | Déclin vers le maintien | Relâchement | Remise à zéro |
+|---|---|---|---|
+| ![Attaque](docs/img/2021_sim_attack.png) | ![Déclin](docs/img/2021_sim_decay_sustain.png) | ![Relâchement](docs/img/2021_sim_release.png) | ![Remise à zéro](docs/img/2021_sim_reset.png) |
+
+Les rapports techniques (`docs/2021/Rapport_VCO.pdf`, `Rapport_ADSR.pdf`) détaillent le dimensionnement et les mesures. Les tableurs (`Tableur_VCO.ods`, `Tableur_ADSR.ods`) recalculent les valeurs des composants à partir du cahier des charges.
 
 ## Simulations
 
-`simulation/` contient les fichiers LTspice qui ont servi au dimensionnement :
-- `circuits/ADSR_S2P_2021_Final.asc` : l'ADSR complet du projet de 2021 ;
-- `Shéma Test/` : bancs de test de l'adaptation de l'entrée gate (`Adaptation 1`, `Adaptation 2`), de la charge du condensateur d'enveloppe dans chaque phase (`Ctrl0` à `Ctrl3`) et du multiplieur AD633 (`multiplieur_02`) ;
+`simulation/` contient les fichiers LTspice :
+- `circuits/Ensemble_VCO.asc` : le VCO complet de 2020 ;
+- `circuits/ADSR_S2P_2021_Final.asc` : l'ADSR complet de 2021 ;
+- `tests/` : bancs de test de l'adaptation de l'entrée gate (`Adaptation 1`, `Adaptation 2`), de la charge du condensateur d'enveloppe dans chaque phase (`Ctrl0` à `Ctrl3`) et du multiplieur AD633 (`multiplieur_02`) ;
 - `models/` : modèles du TL081, du TL074, de l'AD633, du CD4066, de la logique 74HCT et du régulateur.
 
-Le schéma KiCad affecte certaines broches autrement que les simulations de 2021 (entrées du décodeur, unités des amplis) pour raccourcir le routage ; la fonction est la même.
+Les résultats `.raw` et `.log` ne sont pas versionnés : lancer une simulation les régénère. Le schéma KiCad affecte certaines broches autrement que ces simulations (entrées du décodeur, unités des amplis, entrées de l'AD633) pour raccourcir le routage ; la fonction est la même.
 
 ## État
 
-La révision B passe l'ERC et le DRC mais n'a pas encore été fabriquée ni testée. Avant de la commander, il vaut mieux resimuler le VCO avec les modèles TL07xH : les seuils du trigger de Schmitt dépendent de l'excursion de sortie des amplis, donc l'échelle en Hz/V peut légèrement bouger.
+Le synthétiseur de 2021 fonctionnait sur plaques d'essai. La carte révision B passe l'ERC et le DRC mais n'a pas encore été fabriquée ni testée. Avant de la commander, il vaut mieux resimuler le VCO avec les modèles TL07xH : les seuils du trigger de Schmitt dépendent de l'excursion de sortie des amplis, donc l'échelle en Hz/V peut légèrement bouger.
 
 ## Organisation du dépôt
 
 ```
-kicad/        projet KiCad 10 : VCO.kicad_sch, VCO.kicad_pcb, VCO.kicad_sym (symbole AD633)
-simulation/   bancs de test LTspice, l'ADSR de 2021 et les modèles des composants
-docs/img/     rendu 3D de la carte et export du schéma
+kicad/            projet KiCad 10 (révision B) : analog_synth.kicad_sch, .kicad_pcb, .kicad_sym (symbole AD633)
+simulation/       LTspice : circuits/, tests/, models/
+docs/img/         rendu de la carte, schéma, figures de 2021
+docs/2021/        rapports de 2021, tableurs de dimensionnement, sujet et cahier des charges
+docs/datasheets/  fiches techniques des composants et du matériel (AOP, logique, AD633, MCV4, clavier)
 ```
 
 Pour régénérer les images (`pdftoppm` est fourni avec Poppler) :
 ```bash
-kicad-cli pcb render -o docs/img/pcb_3d.png --side top --quality high kicad/VCO.kicad_pcb
-kicad-cli sch export pdf -o schematic.pdf kicad/VCO.kicad_sch
+kicad-cli pcb render -o docs/img/pcb_3d.png --side top --quality high kicad/analog_synth.kicad_pcb
+kicad-cli sch export pdf -o schematic.pdf kicad/analog_synth.kicad_sch
 pdftoppm -png -r 145 -singlefile schematic.pdf docs/img/schematic
 ```
+
+## Auteurs
+
+2020–2021 : projet d'équipe du cours d'électronique de 1re année à l'ENIB. 2026 : reprise sous KiCad. Projet pédagogique.

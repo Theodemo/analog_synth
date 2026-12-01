@@ -157,7 +157,7 @@
 		)
 		(path "/0eb6d37f-2d61-4f69-a143-25b904a2dcaa")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -306,7 +306,7 @@
 		)
 		(path "/66e50d0a-758b-48c0-9066-63fe5d0928a9")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -455,7 +455,7 @@
 		)
 		(path "/d2044b0a-4bf8-435c-9582-b7f96e397d2d")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -604,7 +604,7 @@
 		)
 		(path "/48e4bec4-177f-41a0-a7e0-161fa9d6c5bb")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -963,7 +963,7 @@
 		)
 		(path "/81ef5b91-c919-471b-b71f-1ff9592f3eb0")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1112,7 +1112,7 @@
 		)
 		(path "/02657b66-f39c-4b49-911f-2ee14ecc30e3")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1261,7 +1261,7 @@
 		)
 		(path "/85b4c6fd-b5d3-443c-a9d6-7efa11474eea")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1684,7 +1684,7 @@
 		)
 		(path "/2d2aef9b-c5f9-465b-a43f-0d81960db547")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1833,7 +1833,7 @@
 		)
 		(path "/8832a514-3cd6-4586-8d52-ad55773c5619")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1983,7 +1983,7 @@
 		)
 		(path "/09482369-35bb-4fa1-9bc9-26bd5a2bb45c")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -2092,7 +2092,7 @@
 		)
 		(path "/632ec92e-a63d-461c-9ea5-ec2e31b718af")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2233,7 +2233,7 @@
 		)
 		(path "/27197f41-fff6-42b9-bf0b-1ed8a7164df6")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2510,7 +2510,7 @@
 		)
 		(path "/9a86f5fa-3e1f-47bb-b033-4bf49af8bf06")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2917,7 +2917,7 @@
 		)
 		(path "/35ff6025-91a5-4151-a927-61fe22897ea2")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3066,7 +3066,7 @@
 		)
 		(path "/d1c81f6a-5a01-49d9-83d5-257277892467")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3435,7 +3435,7 @@
 		)
 		(path "/7f001002-e31b-4647-a728-d65b72eef34c")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3584,7 +3584,7 @@
 		)
 		(path "/23cf347f-652f-4b5c-ae1e-fb7cbca9a3bc")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3733,7 +3733,7 @@
 		)
 		(path "/5bc89c6d-29ef-4597-a55a-83f987526390")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4102,7 +4102,7 @@
 		)
 		(path "/74470943-b77f-4284-89e8-d4bcd71d47e6")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4251,7 +4251,7 @@
 		)
 		(path "/3ede98a3-64e6-4f5f-9d24-d970b4aab4fd")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4400,7 +4400,7 @@
 		)
 		(path "/3dfcf9ce-ae93-43c1-9769-ee6d79ba5f92")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4549,7 +4549,7 @@
 		)
 		(path "/6e033ec2-f570-4221-ba82-8c10d1600a77")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4698,7 +4698,7 @@
 		)
 		(path "/2e08faee-5f84-45cc-b9ec-d1a2e6dd7a92")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5057,7 +5057,7 @@
 		)
 		(path "/1ea26bc0-b84c-49a3-8bb0-c42e9041c90c")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5206,7 +5206,7 @@
 		)
 		(path "/2a51f9cf-000f-4325-aa3a-e81946fa9acc")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5348,7 +5348,7 @@
 		)
 		(path "/2307607b-0115-4ab7-bb06-2a3fb1885ce9")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -5450,7 +5450,7 @@
 		)
 		(path "/4710f30a-a47a-42db-900e-c4c6b0f0c02b")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -5559,7 +5559,7 @@
 		)
 		(path "/0719346c-33a6-4586-a96a-ce5efef895f0")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5708,7 +5708,7 @@
 		)
 		(path "/b5ca8938-8752-4337-b750-02d069a01f15")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5938,7 +5938,7 @@
 		)
 		(path "/3ae63318-63a0-4348-836b-236d050d6a72")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6087,7 +6087,7 @@
 		)
 		(path "/b54c7a83-749f-4ed6-b894-7310edc543f7")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6236,7 +6236,7 @@
 		)
 		(path "/419f17e9-f58e-45c9-95a2-cff7f7a71c87")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6378,7 +6378,7 @@
 		)
 		(path "/f46c1b4f-654c-44fe-b328-4faaffef919b")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -6480,7 +6480,7 @@
 		)
 		(path "/49daff12-4910-4003-aab8-62f9893e03c9")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -6590,7 +6590,7 @@
 		)
 		(path "/0705c63d-436c-4185-8bf5-0cbad8843159")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -6699,7 +6699,7 @@
 		)
 		(path "/9ba82f1e-c661-4154-8ee7-23522a330273")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6848,7 +6848,7 @@
 		)
 		(path "/c0f35320-7964-42db-a633-73cc7c8c44e1")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6997,7 +6997,7 @@
 		)
 		(path "/97a1d663-bc7a-4a7d-8719-fe9e631f8f56")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7146,7 +7146,7 @@
 		)
 		(path "/9bd0bf7c-4320-4203-9531-c7797dfed0ba")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7554,7 +7554,7 @@
 		)
 		(path "/807bb5bf-bac7-4e2c-a83b-9c5478062356")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -7656,7 +7656,7 @@
 		)
 		(path "/ee3c3fac-7111-482d-ae3d-1da3b1480855")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -7765,7 +7765,7 @@
 		)
 		(path "/053a728e-baea-4e9b-9d5a-c16373e47c56")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7906,7 +7906,7 @@
 		)
 		(path "/d2467843-0577-48e2-a1b4-a8bf116e83f1")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8193,7 +8193,7 @@
 		)
 		(path "/099ba439-5eaf-4f06-9b77-8c7f95c1bd28")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8342,7 +8342,7 @@
 		)
 		(path "/a220411e-bff7-4a31-a2bd-bc378bc7e4f1")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8572,7 +8572,7 @@
 		)
 		(path "/2ec7766e-4860-40d1-8757-79514d4063d4")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8802,7 +8802,7 @@
 		)
 		(path "/c06724d7-cdef-4a6e-be6f-01e8b855a9a5")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9079,7 +9079,7 @@
 		)
 		(path "/a3a35e4a-2da6-4dd5-a14f-93b31b5f41b7")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9351,7 +9351,7 @@
 		)
 		(path "/b871a83b-a021-44b7-8637-ed00cb5bc5c9")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -9460,7 +9460,7 @@
 		)
 		(path "/a5085e2f-6470-4597-b69c-5be7a56eebc1")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9609,7 +9609,7 @@
 		)
 		(path "/4c536263-7969-44f4-90f0-95748013aabb")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9758,7 +9758,7 @@
 		)
 		(path "/7f28edd8-8ebc-460a-827b-7b6e1d19515f")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9900,7 +9900,7 @@
 		)
 		(path "/54808ada-a67d-4cfd-8c97-d599fbee82e8")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -10009,7 +10009,7 @@
 		)
 		(path "/1a83df17-9091-49f9-83a7-386731e657be")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10158,7 +10158,7 @@
 		)
 		(path "/d7ce422f-4480-4539-8c3e-da45b9530fce")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10581,7 +10581,7 @@
 		)
 		(path "/7f35c3c4-7995-42c1-b9c0-853d139790fb")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10730,7 +10730,7 @@
 		)
 		(path "/606e359a-09f6-4834-9861-784fe20aad29")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10871,7 +10871,7 @@
 		)
 		(path "/374f1cce-70ef-4bad-b5c2-3d5958b54fba")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11141,7 +11141,7 @@
 		)
 		(path "/cafc7aa2-4f72-42e7-ae7f-e570ff001143")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -11250,7 +11250,7 @@
 		)
 		(path "/db72c32b-7062-4ecf-8e14-8881f965daf2")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11399,7 +11399,7 @@
 		)
 		(path "/15695408-07da-46d2-98d4-26cb3526f860")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11548,7 +11548,7 @@
 		)
 		(path "/518353f6-ffb9-4157-b10b-69db3e1fd3fd")
 		(sheetname "/")
-		(sheetfile "VCO.kicad_sch")
+		(sheetfile "analog_synth.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line

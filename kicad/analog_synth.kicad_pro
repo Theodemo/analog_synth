@@ -506,7 +506,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "VCO.kicad_pro",
+    "filename": "analog_synth.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -718,8 +718,8 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "VCO.kicad_sch",
-        "name": "VCO",
+        "filename": "analog_synth.kicad_sch",
+        "name": "analog_synth",
         "uuid": "5d179b29-f2e8-4a96-8b92-7c52270cf958"
       }
     ],
@@ -729,7 +729,7 @@
   "sheets": [
     [
       "5d179b29-f2e8-4a96-8b92-7c52270cf958",
-      "VCO"
+      "analog_synth"
     ]
   ],
   "text_variables": {},
